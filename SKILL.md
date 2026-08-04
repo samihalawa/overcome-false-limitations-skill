@@ -106,6 +106,16 @@ Use the fastest source that can disprove the claimed limitation:
   - screenshot output file validity.
 - If a tool call fails, verify the schema and endpoint before blaming the website.
 - Every screenshot used as proof must be visually inspected.
+- A logged-out provider UI is not a blocker when a vault-backed API credential
+  can prove the same resource through a read-only endpoint. Conversely, a
+  provider page that explicitly requires 2-Step Verification is a real
+  identity-policy layer only after the correct account, existing product-link
+  state, alternate authenticated browser, and API/read-only routes have been
+  checked; do not mislabel it as a missing integration.
+- A provider message such as `Check your phone` proves that an interactive
+  recovery challenge was sent, not that authentication or 2-Step Verification
+  completed. Preserve the live tab for handoff, then re-read the destination
+  settings and original provider surface after the user approves it.
 
 ### API, Provider, Or Deploy Failure
 
@@ -113,6 +123,10 @@ Use the fastest source that can disprove the claimed limitation:
 - Separate backend/API proof from user-visible proof; do not upgrade one into the other.
 - Do not treat `git push`, process exists, container healthy, or HTTP 200 on a fallback page as final proof unless that is the requested end state.
 - Wait for deploy propagation when the user surface depends on production.
+- During a rolling deployment, retry transient `502` responses only after the
+  exact deployment reaches terminal state and quotes the intended commit. A
+  terminal deployment plus a persistent exact-route failure falsifies the
+  propagation hypothesis.
 
 ### Data, DB, Or Runtime Failure
 
