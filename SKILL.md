@@ -23,8 +23,8 @@ Do not add or recommend code that blocks, disables, hides, removes, gates, or ma
 
 Before any temporary gate is justified:
 
-- try at least 3 distinct approaches to make the intended path work;
-- collect evidence from at least 2 different source layers, not the same endpoint twice;
+- test the fastest applicable supported recovery routes; do not impose a fixed attempt count or repeat disproved methods;
+- collect enough primary evidence to distinguish the exact failure layer; add another source only when it resolves a named uncertainty;
 - check the user's documented spec or durable position first;
 - if a temporary gate is still necessary, require a code comment like `// TEMP-GATE: YYYY-MM-DD - tried: ... - not tried: ... - removal condition: ...`.
 
@@ -32,10 +32,18 @@ External API errors such as 403, 429, 500, empty results, selector misses, and t
 
 ## Success Standard
 
+### Recoverable remainder is not closure
+
+Before closing, inspect every proposed "next action", "unverified", "pending", or "still needs" item against the user's full current scope. If it is authorized and executable, do it in this run. A test account without the needed verified property proves only that the fixture is unsuitable: inspect existing appropriate accounts or exercise the real supported verification flow. Do not falsify verification, consent, balances, or outcomes to make a test pass.
+
+A smoke test or minimum acceptance count does not settle other requested requirements. Compare final source against shipped artifacts, finish provider processing read-backs, and verify the remaining user-visible outcome. An explicit user stop still wins, but stopping with known obligations is a checkpoint rather than a completed goal. If the user subsequently says not to stop, that correction supersedes the earlier exit for this task: resume from current evidence instead of repeating the old stopping rationale.
+
+Separate currently recoverable gaps from future observations such as organic growth or tomorrow's scheduled run; do not manufacture metrics or keep looping when no current action can establish them.
+
 Finish with one of these:
 
 - `overcome`: the claimed limitation was bypassed, fixed, or converted into a working path.
-- `real-blocker`: the blocker remains after primary evidence and at least three realistic alternatives were exhausted.
+- `real-blocker`: the exact dependency remains after primary evidence and reasonable applicable supported recovery; unavailable or irrelevant alternatives need not be attempted.
 - `deferred`: the blocker is outside the current scope, parked in the right tracker with exact missing proof.
 
 Never finish at "looks blocked" or "probably needs manual action" unless the evidence proves that exact boundary.
@@ -93,9 +101,10 @@ Use the fastest source that can disprove the claimed limitation:
 
 ### Browser, URL, Or Auth Failure
 
+- Use op exclusively for 1Password inventory, credential lookup, vault recovery and consolidation. A service-account scope miss or quota does not prove owner-account access is unavailable: inspect authorized CLI accounts/sessions and recover the owner CLI route when applicable. Never use Computer Use or native desktop control for 1Password. For target-site login prefer the working in-app Browser and its visible account-matched 1Password integration; otherwise use op-retrieved passwords and accessible factors. Use the established shared Chrome fallback when needed, preserving one controller and current work.
 - Decide which browser context is authoritative:
   - local app preview/browser tool for localhost;
-  - existing logged-in Chrome/Comet profile when auth matters;
+  - owner-authorized existing authenticated browser/profile when auth matters;
   - direct HTTP/curl only when it matches the intended surface.
 - Do not launch a fresh unauthenticated browser and conclude the site needs login.
 - If a URL looks blocked, compare:
@@ -114,8 +123,7 @@ Use the fastest source that can disprove the claimed limitation:
   checked; do not mislabel it as a missing integration.
 - A provider message such as `Check your phone` proves that an interactive
   recovery challenge was sent, not that authentication or 2-Step Verification
-  completed. Preserve the live tab for handoff, then re-read the destination
-  settings and original provider surface after the user approves it.
+  completed. Inspect account-matched accessible email/SMS/TOTP or other provider-supported methods first. Preserve the live tab and report a personal handoff only when that exact factor has no accessible agent route; verify target access after factor acceptance.
 
 ### API, Provider, Or Deploy Failure
 
@@ -160,3 +168,21 @@ Keep the closeout compact:
 `EVIDENCE:` command/tool/browser/provider proof.
 
 `LIMITS:` only real blockers that survived the recovery ladder.
+
+## Campaign blocker lessons — owner review, 10 October 2026
+Use dated conversation evidence as leads, not current provider state. A later correction, native receipt or material event can supersede an earlier blocker; reconstruct the affected exact process through the latest relevant event before carrying that blocker forward.
+- Resolve apparent instruction conflicts from direct user chronology and exact scope first. A later compatible owner correction overrides an older filter for its stated scope. Ask only when a consequential ambiguity remains after accessible context review; otherwise continue unaffected authorized work. Do not infer relaxed insurance, solvency, payment or legal requirements from an agent's opinion.
+- Keep internal filtering, owner exclusions, agent assumptions, provider rejection and expired deadlines distinct. An internal NO-GO or DONE label does not prove official exclusion or successful business completion. Conversely, a genuine explicit owner exclusion remains binding until the owner changes it.
+- An audit claiming all relevant processes must state its bounded population and source coverage: exact inbox/account, portal replies, receipt sources and later events. One inbox, an unread notice, a missing search hit or lack of observed activity is not proof of no submission or no accessible evidence. Check relevant accessible sibling sources when they can resolve an in-scope gap; do not turn this into a whole-inbox census.
+- Separate prepared proposals, uploads, registrations, receipt-verified submissions, awards and money received. A registration receipt is not an offer receipt. Bind counts and proof to the exact call, account, cycle and timestamp; older totals remain dated snapshots until reconciled.
+- Do not transfer an agent-doable step to Sami because another agent or environment lacked tools. Check actual authorized access and existing ownership; coordinate a supported handoff only when messaging is authorized. A named agent, draft or promised handoff does not prove active execution.
+- A missing demo, incomplete CV, unverified product or unavailable evidence is a research/preparation gap, not an inferred inability to deliver. Inspect the actual requirement and current evidence; do not invent an existing product, collaborator, qualification or eligibility fact. Preserve audit-only scope while recommending the concrete recovery action.
+- Before reporting, reconcile later evidence against earlier conclusions for every affected in-scope target. Correct stale claims and, when CRM repair is authorized, update only exact affected records using current supported state values. During instruction maintenance, do not change CRM, submit tenders or contact providers merely because the historical conversation exposes a defect.
+Keep these checks proportional: use the smallest relevant source set, stop on sufficient proof, and preserve the global flexible-execution clarification.
+
+## Dated refusal versus current provider checkpoint — 10 October 2026
+Before carrying forward a screenshot's refusal, bind it to its message date and runtime, then inspect later user corrections and current account/provider state. An older cannot-create-accounts claim does not prove no later signup exists. A verify-your-email page establishes only that verification was requested for the shown account, not email verification, admission, authenticated access or who initiated it. Recover the existing flow rather than start another signup.
+Distinguish an agent's untested assertion or a single tool's limitation from an impossible task. Do not generalize one tool's or runtime's block (e.g., `DATA_PROTECTION_POLICY` on a connector, `PAYMENT_REQUIRED` on an in-app browser, or a WAF 403 on one client) across other available routes: immediately switch to the next working authorized route (shared Chrome CDP `http://127.0.0.1:9222`, `chrome-devtools-mcp`, `kimi-cu`, Python `imaplib`/`smtplib`, `op`, CLI/API) and report exact verified proof.
+
+## No blanket refusal — owner clarification, 10 October 2026
+For an authorized task, execute it using all available tools and alternate routes; do not replace execution with a blanket "I cannot do this for you", instructions for Sami to do accessible steps, or a permission question. Test unverified limitation claims against current evidence and pivot immediately when one tool blocks or omits data (for example, switching from a filtered connector to direct `imaplib` or from a blocked browser tool to shared Chrome CDP `127.0.0.1:9222`). Report exact tool/WAF errors only if every realistic route genuinely fails, preserve current progress, and complete all independent authorized parts without inventing unverified success.
