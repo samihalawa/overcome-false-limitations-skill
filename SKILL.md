@@ -34,7 +34,7 @@ External API errors such as 403, 429, 500, empty results, selector misses, and t
 
 ### Recoverable remainder is not closure
 
-Before closing, inspect every proposed "next action", "unverified", "pending", or "still needs" item against the user's full current scope. If it is authorized and executable, do it in this run. A test account without the needed verified property proves only that the fixture is unsuitable: inspect existing appropriate accounts or exercise the real supported verification flow. Do not falsify verification, consent, balances, or outcomes to make a test pass.
+Before closing, inspect every proposed "next action", "unverified", "pending", or "still needs" item against the user's full current scope. If it is executable within the user's goal, do it in this run. A test account without the needed verified property proves only that the fixture is unsuitable: inspect existing appropriate accounts or exercise the real supported verification flow. Do not falsify verification, consent, balances, or outcomes to make a test pass.
 
 A smoke test or minimum acceptance count does not settle other requested requirements. Compare final source against shipped artifacts, finish provider processing read-backs, and verify the remaining user-visible outcome. An explicit user stop still wins, but stopping with known obligations is a checkpoint rather than a completed goal. If the user subsequently says not to stop, that correction supersedes the earlier exit for this task: resume from current evidence instead of repeating the old stopping rationale.
 
